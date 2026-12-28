@@ -1,0 +1,76 @@
+@font-face{font-family:'Bricolage Grotesque';font-weight:500;font-display:swap;src:url('../public/bric-500.woff2') format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:800;font-display:swap;src:url('../public/bric-800.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-weight:400;font-display:swap;src:url('../public/inst-400.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-weight:600;font-display:swap;src:url('../public/inst-600.woff2') format('woff2')}
+:root{--ink:#0a1650;--cobalt:#2b50ff;--ice:#eaf0ff;--amber:#ffb224;--mint:#35e0a1;--soft:#b4c0ee}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--ink);color:var(--ice);font:17px/1.6 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,dt,nav b{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
+h2{font-size:clamp(2rem,4.5vw,3.8rem);font-weight:800;margin-bottom:18px}
+a{color:inherit;text-decoration:none} a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+p{max-width:62ch}
+.glow{position:fixed;left:-250px;top:-250px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,#2b50ff55,transparent 65%);translate:var(--x,50vw) var(--y,40vh);pointer-events:none;z-index:3;mix-blend-mode:screen}
+nav{position:fixed;inset:14px 4vw auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;border-radius:99px;background:#0a1650b3;backdrop-filter:blur(14px);border:1px solid #ffffff26;z-index:4}
+nav div a{margin-left:22px}
+.hero{position:relative;min-height:max(100svh,700px);overflow:hidden;background:radial-gradient(ellipse at 50% 55%,var(--cobalt),var(--ink) 65%)}
+.hero .scene{position:absolute;inset:0;pointer-events:none}
+h1{position:absolute;top:13svh;width:100%;text-align:center;font-size:12.4vw;font-weight:800;white-space:nowrap;translate:0 calc(var(--p,0)*220px)}
+h1 span{display:inline-block;animation:letter .9s cubic-bezier(.2,.9,.2,1) backwards;animation-delay:calc(var(--i)*60ms)}
+.me{position:absolute;bottom:0;left:50%;height:74%;translate:-50% calc(var(--p,0)*90px);filter:drop-shadow(0 20px 40px #050b30cc);animation:lift 1.1s .4s backwards}
+.heroText{position:absolute;left:5vw;bottom:8vh;max-width:330px;z-index:1}
+.role{font:800 1.8rem/1.2 'Bricolage Grotesque',sans-serif;color:var(--amber);margin-bottom:8px;animation:letter .5s}
+dl{position:absolute;right:5vw;bottom:8vh;display:grid;gap:14px;text-align:right;z-index:1}
+dt{font-size:2.8rem;font-weight:800} dd{color:var(--soft)}
+.btn{display:inline-block;margin:18px 10px 0 0;padding:12px 24px;border-radius:99px;background:var(--amber);color:var(--ink);font-weight:600;transition:translate .15s}
+.ghost{background:#0a165088;color:var(--ice);border:1px solid var(--soft)}
+.ticker{overflow:hidden;background:var(--amber);color:var(--ink);padding:14px 0;rotate:-1.5deg;scale:1.03;position:relative;z-index:1}
+.ticker div{display:flex;width:max-content;animation:scroll 35s linear infinite}
+.ticker span{padding:0 28px;white-space:nowrap;font:800 1.3rem 'Bricolage Grotesque',sans-serif}
+.run{height:300vh}
+.stick{position:sticky;top:0;height:100svh;padding:90px 5vw 30px;overflow:hidden}
+.run .stick{display:grid;grid-template-columns:1fr 1.2fr;gap:4vw;align-items:center}
+.run img{width:100%;border-radius:22px;box-shadow:0 30px 80px #0008}
+.terminal{margin-top:20px;background:#050b30;border-radius:18px;padding:20px;font:14px/2.3 ui-monospace,Consolas,monospace;border:1px solid #ffffff22}
+.terminal p{opacity:.08;transition:.35s;translate:-12px 0}.terminal p.on{opacity:1;translate:0}
+.alert{color:#ff8b8b}.plan{color:#c6b8ff}.tool{color:#7fe4ff}.ok{color:var(--mint)}
+.rail{height:280vh;background:var(--ice);color:var(--ink)}
+.rail .stick{display:flex;flex-direction:column;justify-content:center}
+.track{display:flex;gap:3vw;width:max-content;translate:calc(var(--p,0)*(90vw - 100%)) 0}
+.track article{width:min(68vw,900px);display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:28px;padding:22px;border-radius:28px;background:#fff;box-shadow:0 24px 60px #2b50ff26}
+.track img{width:100%;border-radius:16px}
+h3{font-size:1.5rem;margin-bottom:8px}
+.meta{color:var(--soft);font-size:.92rem;margin-top:10px}.rail .meta{color:#46528f}
+.skills,.journey,footer{padding:110px 5vw}
+.skills ul{list-style:none;border-top:1px solid #ffffff33}
+.skills li{border-bottom:1px solid #ffffff33}
+.skills button{all:unset;cursor:pointer;display:block;width:100%;padding:16px 0;font:800 clamp(1.6rem,4vw,3.2rem)/1.2 'Bricolage Grotesque',sans-serif;color:#7d8cd0;transition:.3s}
+.skills button:focus-visible{outline:3px solid var(--amber)}
+.skills li p{max-height:0;overflow:hidden;transition:.4s;color:var(--ice)}
+.skills li.on button{color:var(--amber);padding-left:16px}.skills li.on p{max-height:120px;padding:0 0 18px 16px}
+.wide{display:block;width:100%;max-width:1200px;margin:60px auto 0;border-radius:22px}
+.journey{display:grid;grid-template-columns:1fr 1.2fr;gap:6vw;align-items:start;background:var(--cobalt)}
+.journey figure{position:sticky;top:100px}
+.journey img{width:100%;max-height:75vh;object-fit:cover;object-position:50% 15%;border-radius:999px 999px 24px 24px}
+.journey ol{list-style:none;margin-bottom:30px}
+.journey li{padding:28px 0;border-bottom:1px solid #ffffff44}
+.journey .meta{color:var(--ice)}
+footer{text-align:center}
+@keyframes letter{from{opacity:0;transform:translateY(60%) rotate(8deg)}}
+@keyframes lift{from{opacity:0;transform:translateY(120px)}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media(max-width:900px){
+ nav div{display:none}
+ .hero{display:flex;flex-direction:column;align-items:center;padding:90px 20px 40px;text-align:center}
+ h1{position:static;font-size:13vw;translate:none}
+ .me{position:static;height:auto;width:min(75vw,340px);translate:none}
+ .heroText,dl{position:static;margin-top:20px;max-width:none}
+ dl{display:flex;gap:24px;text-align:center}dt{font-size:2rem}
+ .run,.rail{height:auto}
+ .stick{position:static;height:auto;padding:80px 20px}
+ .run .stick,.journey{grid-template-columns:1fr}
+ .track{flex-direction:column;width:auto;translate:none}
+ .track article{width:auto;grid-template-columns:1fr}
+ .journey figure{position:static}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.glow{display:none}.run,.rail{height:auto}.stick{position:static;height:auto}.track{flex-wrap:wrap;width:auto;translate:none}}
